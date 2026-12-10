@@ -160,6 +160,7 @@ internal static partial class SelfTest
                 window.PreviewToast("Saved to ScreenCrafty");
                 Snap(window, "toast-" + mode);
 
+                if (!dark) preferences.SaveFolder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyPictures), "ScreenCrafty");
                 window.ShowSettings(); Snap(window, "settings-" + mode);
                 window.ShowEditor();
             }
