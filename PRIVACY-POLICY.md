@@ -18,7 +18,7 @@ If Start with Windows is enabled, the application writes a per-user startup entr
 
 ## Clipboard and sharing
 
-The clipboard is accessed when the user chooses Copy, when the configured automatic-copy feature places a capture on the clipboard, or during an explicit paste workflow supported by the app. Other applications may be able to read content placed on the shared Windows clipboard.
+The clipboard is accessed when the user chooses Copy, when the configured automatic-copy feature places a capture on the clipboard, . Other applications may be able to read content placed on the shared Windows clipboard.
 
 When the user chooses a sharing action, ScreenCrafty may create a temporary image file under %TEMP%/ScreenCrafty/SharedImages and pass it to Windows Share or open an email/web-sharing workflow. The user selects the destination and completes any sending action. ScreenCrafty does not decide who receives the image and does not send it silently.
 
