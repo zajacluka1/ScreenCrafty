@@ -27,7 +27,7 @@ internal static partial class SelfTest
 
     public static void RedesignCheck()
     {
-        string root = Path.Combine(Path.GetTempPath(), "SnipCanvas-redesign-" + Guid.NewGuid().ToString("N"));
+        string root = Path.Combine(Path.GetTempPath(), "ScreenCraft-redesign-" + Guid.NewGuid().ToString("N"));
         MainWindow? window = null;
         try
         {
@@ -40,14 +40,14 @@ internal static partial class SelfTest
                 SavePng(Blank(40, 30), path);
                 File.SetLastWriteTime(path, DateTime.Now.AddDays(-daysAgo));
             }
-            Write("SnipCanvas-2026-01-01-000000-000-a.png", 3);
-            Write("SnipCanvas-2026-01-02-000000-000-b.png", 1);
+            Write("ScreenCraft-2026-01-01-000000-000-a.png", 3);
+            Write("ScreenCraft-2026-01-02-000000-000-b.png", 1);
             Write("OtherApp-2025-12-30-000000-000-c.png", 2);
             Write("Holiday.png", 0);
             File.WriteAllText(Path.Combine(root, "notes.txt"), "not an image");
             var found = Recents.Find(root, 10);
-            Require(found.Count == 2, "Only screenshots from SnipCanvas belong in Recent screenshots");
-            Require(found.Select(f => Path.GetFileName(f.Path)).SequenceEqual(new[] { "SnipCanvas-2026-01-02-000000-000-b.png", "SnipCanvas-2026-01-01-000000-000-a.png" }), "Recent screenshots must be newest first");
+            Require(found.Count == 2, "Only screenshots from ScreenCraft belong in Recent screenshots");
+            Require(found.Select(f => Path.GetFileName(f.Path)).SequenceEqual(new[] { "ScreenCraft-2026-01-02-000000-000-b.png", "ScreenCraft-2026-01-01-000000-000-a.png" }), "Recent screenshots must be newest first");
             Require(Recents.Find(root, 1).Count == 1, "Recent screenshots must respect the requested count");
             Require(Recents.Find(Path.Combine(root, "missing"), 5).Count == 0, "A missing folder means no recent screenshots, not an error");
             var noon = new DateTime(2026, 9, 29, 12, 0, 0);

@@ -18,7 +18,7 @@ internal static class Program
     [STAThread] public static void Main(string[] args)
     {
         var app = new Application();
-        app.DispatcherUnhandledException += (_, e) => { MessageBox.Show("SnipCanvas could not complete that action.\n\nDetails: " + e.Exception.Message, "SnipCanvas"); e.Handled = true; };
+        app.DispatcherUnhandledException += (_, e) => { MessageBox.Show("ScreenCraft could not complete that action.\n\nDetails: " + e.Exception.Message, "ScreenCraft"); e.Handled = true; };
 #if SNIPCANVAS_DIAGNOSTICS
         if (Array.Exists(args, a => a == "--self-test")) { SelfTest.Run(); return; }
         if (Array.Exists(args, a => a == "--visual-check")) { SelfTest.VisualCheck(); return; }
@@ -55,7 +55,7 @@ internal sealed partial class MainWindow : Window
     private readonly Dictionary<string, RadioButton> toolButtons = new();
     private BitmapSource? bitmap;
     private string tool = "Arrow";
-    private Color annotationColor = Colors.OrangeRed;
+    private Color annotationColor = Color.FromRgb(233, 121, 89);
     private Point? start;
     private Shape? preview;
     private Shape? previewOutline;
@@ -67,6 +67,7 @@ internal sealed partial class MainWindow : Window
     private Button undoDeleteButton = null!;
     private BitmapSource? deletedImage;
     private bool deletedImageWasDirty;
+    private int nextStepNumber = 1;
 
     public MainWindow()
     {
@@ -85,7 +86,7 @@ internal sealed partial class MainWindow : Window
                 if (e.Key == Key.Delete && selectedText >= 0) { DeleteSelectedText(); e.Handled = true; return; }
                 if (Keyboard.Modifiers == ModifierKeys.None && bitmap != null)
                 {
-                    string? picked = e.Key switch { Key.A => "Arrow", Key.R => "Box", Key.T => "Text", Key.B => "Blur", Key.C => "Crop", _ => null };
+                    string? picked = e.Key switch { Key.A => "Arrow", Key.R => "Box", Key.T => "Text", Key.B => "Blur", Key.C => "Crop", Key.D => "Step", _ => null };
                     if (picked != null) { SelectTool(picked); e.Handled = true; return; }
                 }
                 if (Keyboard.Modifiers == (ModifierKeys.Control | ModifierKeys.Shift) && e.Key == Key.Z) { Redo(); e.Handled = true; return; }
@@ -129,7 +130,7 @@ internal sealed partial class MainWindow : Window
             if (captured != null)
             {
                 completed = true;
-                undo.Clear(); redo.Clear(); SetImage(captured); dirty = true;
+                undo.Clear(); redo.Clear(); SetImage(captured); nextStepNumber = 1; dirty = true;
                 deletedImage = null; deletedState = null; RefreshUndoNotice();
                 try
                 {
@@ -203,7 +204,7 @@ internal sealed partial class MainWindow : Window
     internal static string SavePreviousScreenshot(BitmapSource image, string folder)
     {
         Directory.CreateDirectory(folder);
-        string path = System.IO.Path.Combine(folder, "SnipCanvas-" + DateTime.Now.ToString("yyyy-MM-dd-HHmmss-fff") + "-" + Guid.NewGuid().ToString("N") + ".png");
+        string path = System.IO.Path.Combine(folder, "ScreenCraft-" + DateTime.Now.ToString("yyyy-MM-dd-HHmmss-fff") + "-" + Guid.NewGuid().ToString("N") + ".png");
         var encoder = new PngBitmapEncoder();
         encoder.Frames.Add(BitmapFrame.Create(image));
         using (var file = new FileStream(path, FileMode.CreateNew, FileAccess.Write)) encoder.Save(file);
@@ -245,6 +246,14 @@ internal sealed partial class MainWindow : Window
     {
         if (bitmap == null) return;
         if (tool == "Text" && BeginTextSelection(Position(e), e.ClickCount)) return;
+        if (tool == "Step")
+        {
+            var point = Position(e);
+            int number = nextStepNumber++;
+            Commit(Edits.Step(bitmap, point, number, annotationColor, AnnotationThickness));
+            status.Text = "Step " + number + " added. Click to place the next step.";
+            return;
+        }
         start = Position(e);
         if (tool == "Text")
         {
@@ -398,6 +407,14 @@ internal static class Edits
     public static BitmapSource Arrow(BitmapSource image, Point a, Point b, Color? color = null, double thickness = 4) =>
         Render(image, dc => dc.DrawGeometry(null, new Pen(new SolidColorBrush(color ?? Colors.OrangeRed), thickness) { StartLineCap = PenLineCap.Round, EndLineCap = PenLineCap.Round, LineJoin = PenLineJoin.Round }, ArrowGeometry(a, b, thickness)));
     public static double BoxRadius(Rect area, double thickness) => Math.Min(thickness * 1.2, Math.Min(area.Width, area.Height) / 2);
+    public static BitmapSource Step(BitmapSource image, Point center, int number, Color color, double thickness) =>
+        Render(image, dc =>
+        {
+            double radius = Math.Clamp(thickness * 3.2, 20, 46);
+            dc.DrawEllipse(new SolidColorBrush(color), new Pen(Brushes.White, Math.Max(2, thickness * 0.35)), center, radius, radius);
+            var label = FormatText(number.ToString(CultureInfo.InvariantCulture), Colors.White, radius * 0.95);
+            dc.DrawText(label, new Point(center.X - label.Width / 2, center.Y - label.Height / 2));
+        });
     public static BitmapSource Box(BitmapSource image, Rect area, Color color, double thickness) =>
         Render(image, dc => { double r = BoxRadius(area, thickness); dc.DrawRoundedRectangle(null, new Pen(new SolidColorBrush(color), thickness) { LineJoin = PenLineJoin.Round }, area, r, r); });
     public static FormattedText FormatText(string text, Color color, double size) => new(text, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, new Typeface("Segoe UI Semibold"), size, new SolidColorBrush(color), 1);

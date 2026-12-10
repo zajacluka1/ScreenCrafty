@@ -17,7 +17,7 @@ namespace SnipCanvas;
 
 internal sealed partial class MainWindow
 {
-    private static readonly string ThemeFile = System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "SnipCanvas", "theme.txt");
+    private static readonly string ThemeFile = System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ScreenCraft", "theme.txt");
     private static readonly (string Name, Color Color)[] Swatches = {
         ("Red", Colors.OrangeRed), ("Yellow", Colors.Gold), ("Green", Colors.LimeGreen), ("Blue", Colors.DodgerBlue),
         ("Purple", Colors.MediumPurple), ("White", Colors.White), ("Black", Colors.Black) };
@@ -66,7 +66,7 @@ internal sealed partial class MainWindow
     private void BuildInterface()
     {
         Theme.Install();
-        Title = "SnipCanvas"; Width = 1080; MinWidth = 860; MinHeight = 560;
+        Title = "ScreenCraft"; Width = 1080; MinWidth = 860; MinHeight = 560;
         Height = Math.Min(760, SystemParameters.WorkArea.Height * 0.92);
         Icon = Dialogs.AppIcon;
         WindowStartupLocation = WindowStartupLocation.CenterScreen; FontFamily = Theme.Font; FontSize = 13; UseLayoutRounding = true;
@@ -115,7 +115,7 @@ internal sealed partial class MainWindow
         var logo = new Image { Width = 28, Height = 28, Margin = new Thickness(0, 0, 10, 0), Source = logoSource, Stretch = Stretch.Uniform };
         RenderOptions.SetBitmapScalingMode(logo, BitmapScalingMode.HighQuality);
         brand.Children.Add(logo);
-        brand.Children.Add(Ui.Text("SnipCanvas", 16, "Ink", FontWeights.SemiBold));
+        brand.Children.Add(Ui.Text("ScreenCraft", 16, "Ink", FontWeights.SemiBold));
         bar.Children.Add(brand);
         return bar;
     }
@@ -188,7 +188,8 @@ internal sealed partial class MainWindow
             ("Box", "box", "Box", "R", "Draw a box around something"),
             ("Text", "text", "Text", "T", "Add or edit text"),
             ("Blur", "blur", "Blur", "B", "Hide private details"),
-            ("Crop", "crop", "Crop", "C", "Keep only part of the image") })
+            ("Crop", "crop", "Crop", "C", "Keep only part of the image"),
+            ("Step", "text", "Step", "D", "Add a numbered step marker") })
         {
             var button = new RadioButton { GroupName = "tools", Content = Ui.IconLabel(icon, label, out var text), ToolTip = $"{tip}  ({key})" };
             button.SetResourceReference(FrameworkElement.StyleProperty, "ToolButton");
@@ -475,7 +476,7 @@ internal sealed partial class MainWindow
         shortcutButton.Content = chip;
         System.Windows.Automation.AutomationProperties.SetName(shortcutButton, active ? "Capture shortcut " + label : "Capture shortcut unavailable");
         shortcutButton.ToolTip = active
-            ? $"Press {label} in any app to capture an area, even while SnipCanvas is in the tray. Click to change it."
+            ? $"Press {label} in any app to capture an area, even while ScreenCraft is in the tray. Click to change it."
             : $"{label} is being used by another app. Click to try again, or choose another shortcut in Settings.";
         shortcutNotice.Visibility = active ? Visibility.Collapsed : Visibility.Visible;
         shortcutNoticeText.Text = $"{label} isn't available right now. Another app or Windows itself may be using it.";
@@ -488,7 +489,7 @@ internal sealed partial class MainWindow
             var caps = Ui.Kbd(label, 11.5); caps.Margin = new Thickness(8, 0, 8, 0); homeHint.Children.Add(caps);
             homeHint.Children.Add(Ui.Text("in any app to capture an area.", 13, "Muted"));
         }
-        if (tray != null) tray.Text = "SnipCanvas · " + label;
+        if (tray != null) tray.Text = "ScreenCraft · " + label;
         if (trayMenu?.Items[1] is System.Windows.Forms.ToolStripMenuItem capture) capture.ShortcutKeyDisplayString = label;
     }
 
@@ -561,8 +562,8 @@ internal sealed partial class MainWindow
     {
         var note = tool == "Text" && bitmap != null && selectedText >= 0 && selectedText < imageEdits.Count ? imageEdits[selectedText] as TextEdit : null;
         bool textSelected = note != null;
-        colorOptions.Visibility = tool is "Arrow" or "Box" or "Text" ? Visibility.Visible : Visibility.Collapsed;
-        thicknessOptions.Visibility = tool is "Arrow" or "Box" ? Visibility.Visible : Visibility.Collapsed;
+        colorOptions.Visibility = tool is "Arrow" or "Box" or "Text" or "Step" ? Visibility.Visible : Visibility.Collapsed;
+        thicknessOptions.Visibility = tool is "Arrow" or "Box" or "Step" ? Visibility.Visible : Visibility.Collapsed;
         textTools.Visibility = textSelected ? Visibility.Visible : Visibility.Collapsed;
         toolHint.Text = tool switch
         {
@@ -570,6 +571,7 @@ internal sealed partial class MainWindow
             "Box" => "Drag to draw a box around something.",
             "Text" => textSelected ? "Drag the text to move it. Double-click to change the words." : "Click where you want text. Click existing text to edit or move it.",
             "Blur" => "Drag over anything you want to hide, like names or numbers.",
+            "Step" => "Click to place numbered steps. Each new marker increments automatically.",
             _ => "Drag around the part you want to keep."
         };
         SyncSwatches(note?.Color ?? annotationColor);
@@ -652,7 +654,7 @@ internal sealed partial class MainWindow
         ApplyTitleTheme(); ApplyTrayTheme();
         if (!persist) return;
         try { Directory.CreateDirectory(System.IO.Path.GetDirectoryName(ThemeFile)!); File.WriteAllText(ThemeFile, themeMode); }
-        catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException) { Dialogs.Problem(this, "Your theme choice couldn't be remembered", "The new theme works for now, but SnipCanvas will go back to the old one next time.", ex.Message); }
+        catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException) { Dialogs.Problem(this, "Your theme choice couldn't be remembered", "The new theme works for now, but ScreenCraft will go back to the old one next time.", ex.Message); }
     }
 
     private void ApplyTitleTheme() => Theme.StyleTitleBar(this);
