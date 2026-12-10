@@ -42,19 +42,19 @@ ScreenCrafty processes the screen content selected by the user. A screenshot cou
 
 **Website:** Leave blank unless a public ScreenCrafty website exists.
 
-**Support contact:** Enter an active support email address or public support URL. Required action: replace this instruction with the real contact before submitting. Do not send a placeholder.
+**Support contact:** This field is optional for a non-Xbox Windows app but recommended. If available, enter an active support email address or public support URL. Do not submit a placeholder. Microsoft does not provide app-specific support to customers.
 
 ### Product declarations
 
 | Declaration | Recommended response | Explanation |
 |---|---|---|
-| Purchases outside Microsoft Store commerce | No / unchecked | ScreenCrafty does not sell digital goods or unlock paid features. |
+| Purchases outside Microsoft Store commerce | Yes / checked | ScreenCrafty has no purchases and does not use Microsoft Store commerce; Microsoft instructs apps that do not use Microsoft Commerce to check this declaration. |
 | Tested to meet accessibility guidelines | No / unchecked for this release | Automated UI checks are not a substitute for full Narrator, Magnifier, high-contrast and assistive-technology validation. |
 | Pen and ink support | No / unchecked | No dedicated Windows Ink workflow is advertised. |
 | Generative AI | No / unchecked | No AI generation feature is included. |
 | Game-only declarations | Not applicable | ScreenCrafty is a screenshot utility. |
 
-For alternate-drive installation and Windows backup declarations, retain the portal defaults unless the current Partner Center workflow asks you to change them. Avoid adding unsupported claims.
+Keep both default-on declarations checked: customers can install to alternate or removable drives, and Windows can include app data in automatic OneDrive backups. These are Partner Center defaults; uncheck them only if you deliberately want to restrict those behaviors.
 
 ### System requirements
 
@@ -114,11 +114,10 @@ Use up to seven unique relevant phrases:
 
 | Field | Value |
 |---|---|
-| Short title | ScreenCrafty |
-| Sort title | ScreenCrafty |
+| Short title | Leave blank; this is not an Xbox listing. |
+| Sort title | Leave blank unless you need an alternate spelling for search. |
 | Voice title | Leave blank; no Xbox listing. |
 | Additional system requirements | Leave blank. |
-| Developed by | LEBO |
 | Additional license terms | Leave blank; the package carries the MIT license and third-party notices. |
 
 **Copyright and trademark text:**
@@ -211,7 +210,7 @@ The account owner receives status notifications automatically. Add Partner Cente
 - [ ] Confirm package version, Windows.Desktop target and x64 architecture.
 - [ ] Upload four real desktop PNG screenshots and captions.
 - [ ] Enter PRIVACY-POLICY.md as the privacy policy text, or publish it on a public website.
-- [ ] Replace the support-contact instruction with a real, monitored contact.
+- [ ] Consider adding a real, monitored support email or public support URL (recommended, but optional for a non-Xbox Windows app).
 - [ ] Complete the IARC rating questionnaire according to the actual product.
 - [ ] Preview the listing and confirm that numbered step markers are visible and accurately represented.
 - [ ] Keep publication on hold until ready.
