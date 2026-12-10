@@ -157,7 +157,7 @@ Trailers and optional promotional art can be omitted for an initial listing unle
 
 For the initial release, select **Don't publish this submission until I select Publish now**. This creates a deliberate review point after certification. Once Microsoft returns the result and you have checked the public listing preview, choose Publish now.
 
-Use automatic publication only if the product should go live immediately after it passes certification and the pricing/availability schedule is correct.
+Use automatic publication only if the product should go live immediately after it passes certification and the pricing/availability schedule is correct. To schedule a release date, choose Start publishing this submission on and set a date and time at least 24 hours in the future; Microsoft notes that certification or publishing delays can move actual availability later.
 
 ### Notes for certification
 
