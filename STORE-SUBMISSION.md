@@ -124,7 +124,7 @@ Use up to seven unique relevant phrases:
 
 > Copyright © 2026 SnipCanvas contributors. ScreenCrafty source code and original artwork are licensed under the MIT License.
 
-Use LEBO as the Developed by value to match the package PublisherDisplayName.
+The publisher display name shown in the package identity is LEBO.
 
 ### Desktop screenshots
 
