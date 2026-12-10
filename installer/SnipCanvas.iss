@@ -4,7 +4,7 @@
 #define AppVersion GetVersionNumbersString(ReleaseDir + "\ScreenCraft.exe")
 
 [Setup]
-AppId={{E6488497-589B-44F1-BBBC-F6A2E58193E8}
+AppId={{A90E6F2B-3C41-4D8A-8E75-B2C4E9D1F603}
 AppName=ScreenCraft
 AppVersion={#AppVersion}
 AppVerName=ScreenCraft {#AppVersion}
