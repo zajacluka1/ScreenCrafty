@@ -1,4 +1,4 @@
-# ScreenCraft — product identity
+# ScreenCrafty — product identity
 
 **Positioning:** turn plain screenshots into clear visual instructions for tutorials, customer support, internal documentation, and training.
 
@@ -10,6 +10,6 @@
 
 **Signature feature:** numbered step markers. Select **Step** and click successive points on the screenshot to place numbered circles; each new marker increments automatically. The markers become part of the screenshot and can be undone with the normal undo history.
 
-**Product boundary:** prioritise annotations, step-by-step explanation, readable labels, and export. Do not copy QuickShot's delay timer or SnapFlow's automatic date folders.
+**Product boundary:** prioritise annotations, step-by-step explanation, readable labels, and export. Do not copy QuickShots's delay timer or SnapFlows's automatic date folders.
 
 **Voice:** instructive, calm, precise, and helpful.

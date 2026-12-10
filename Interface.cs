@@ -17,7 +17,7 @@ namespace SnipCanvas;
 
 internal sealed partial class MainWindow
 {
-    private static readonly string ThemeFile = System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ScreenCraft", "theme.txt");
+    private static readonly string ThemeFile = System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ScreenCrafty", "theme.txt");
     private static readonly (string Name, Color Color)[] Swatches = {
         ("Red", Colors.OrangeRed), ("Yellow", Colors.Gold), ("Green", Colors.LimeGreen), ("Blue", Colors.DodgerBlue),
         ("Purple", Colors.MediumPurple), ("White", Colors.White), ("Black", Colors.Black) };
@@ -66,7 +66,7 @@ internal sealed partial class MainWindow
     private void BuildInterface()
     {
         Theme.Install();
-        Title = "ScreenCraft"; Width = 1080; MinWidth = 860; MinHeight = 560;
+        Title = "ScreenCrafty"; Width = 1080; MinWidth = 860; MinHeight = 560;
         Height = Math.Min(760, SystemParameters.WorkArea.Height * 0.92);
         Icon = Dialogs.AppIcon;
         WindowStartupLocation = WindowStartupLocation.CenterScreen; FontFamily = Theme.Font; FontSize = 13; UseLayoutRounding = true;
@@ -111,11 +111,11 @@ internal sealed partial class MainWindow
 
         var brand = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
         var logoSource = new BitmapImage();
-        logoSource.BeginInit(); logoSource.UriSource = new Uri("pack://application:,,,/assets/snipcanvas.png"); logoSource.DecodePixelWidth = 96; logoSource.EndInit(); logoSource.Freeze();
+        logoSource.BeginInit(); logoSource.UriSource = new Uri("pack://application:,,,/assets/screencrafty.png"); logoSource.DecodePixelWidth = 96; logoSource.EndInit(); logoSource.Freeze();
         var logo = new Image { Width = 28, Height = 28, Margin = new Thickness(0, 0, 10, 0), Source = logoSource, Stretch = Stretch.Uniform };
         RenderOptions.SetBitmapScalingMode(logo, BitmapScalingMode.HighQuality);
         brand.Children.Add(logo);
-        brand.Children.Add(Ui.Text("ScreenCraft", 16, "Ink", FontWeights.SemiBold));
+        brand.Children.Add(Ui.Text("ScreenCrafty", 16, "Ink", FontWeights.SemiBold));
         bar.Children.Add(brand);
         return bar;
     }
@@ -476,7 +476,7 @@ internal sealed partial class MainWindow
         shortcutButton.Content = chip;
         System.Windows.Automation.AutomationProperties.SetName(shortcutButton, active ? "Capture shortcut " + label : "Capture shortcut unavailable");
         shortcutButton.ToolTip = active
-            ? $"Press {label} in any app to capture an area, even while ScreenCraft is in the tray. Click to change it."
+            ? $"Press {label} in any app to capture an area, even while ScreenCrafty is in the tray. Click to change it."
             : $"{label} is being used by another app. Click to try again, or choose another shortcut in Settings.";
         shortcutNotice.Visibility = active ? Visibility.Collapsed : Visibility.Visible;
         shortcutNoticeText.Text = $"{label} isn't available right now. Another app or Windows itself may be using it.";
@@ -489,7 +489,7 @@ internal sealed partial class MainWindow
             var caps = Ui.Kbd(label, 11.5); caps.Margin = new Thickness(8, 0, 8, 0); homeHint.Children.Add(caps);
             homeHint.Children.Add(Ui.Text("in any app to capture an area.", 13, "Muted"));
         }
-        if (tray != null) tray.Text = "ScreenCraft · " + label;
+        if (tray != null) tray.Text = "ScreenCrafty · " + label;
         if (trayMenu?.Items[1] is System.Windows.Forms.ToolStripMenuItem capture) capture.ShortcutKeyDisplayString = label;
     }
 
@@ -654,7 +654,7 @@ internal sealed partial class MainWindow
         ApplyTitleTheme(); ApplyTrayTheme();
         if (!persist) return;
         try { Directory.CreateDirectory(System.IO.Path.GetDirectoryName(ThemeFile)!); File.WriteAllText(ThemeFile, themeMode); }
-        catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException) { Dialogs.Problem(this, "Your theme choice couldn't be remembered", "The new theme works for now, but ScreenCraft will go back to the old one next time.", ex.Message); }
+        catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException) { Dialogs.Problem(this, "Your theme choice couldn't be remembered", "The new theme works for now, but ScreenCrafty will go back to the old one next time.", ex.Message); }
     }
 
     private void ApplyTitleTheme() => Theme.StyleTitleBar(this);
