@@ -139,6 +139,17 @@ internal static partial class SelfTest
                 Snap(window, "editor-text-" + mode);
                 Call("SelectTool", "Arrow"); Snap(window, "editor-arrow-" + mode);
                 Call("SelectTool", "Crop"); Snap(window, "editor-crop-" + mode);
+
+                // Render a real editor scene with three numbered Step markers.
+                Call("SetImage", shot);
+                typeof(MainWindow).GetField("nextStepNumber", Private)!.SetValue(window, 1);
+                Call("Commit", Edits.Step(shot, new Point(250, 300), 1, Color.FromRgb(240, 98, 78), 13));
+                var stepImage = (BitmapSource)Read(window, "bitmap")!;
+                Call("Commit", Edits.Step(stepImage, new Point(770, 480), 2, Color.FromRgb(240, 98, 78), 13));
+                stepImage = (BitmapSource)Read(window, "bitmap")!;
+                Call("Commit", Edits.Step(stepImage, new Point(1270, 300), 3, Color.FromRgb(240, 98, 78), 13));
+                Call("SelectTool", "Step");
+                Snap(window, "editor-steps-" + mode);
                 Call("DeleteImage"); Snap(window, "removed-" + mode);
                 Call("UndoDelete");
 
