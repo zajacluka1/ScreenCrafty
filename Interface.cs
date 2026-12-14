@@ -202,7 +202,7 @@ internal sealed partial class MainWindow
         toolbar.Children.Add(Ui.Divider());
         undoButton = Ui.Styled("IconButton", Ui.Icon("undo", 18), Undo, "Undo  (Ctrl+Z)", "Undo");
         redoButton = Ui.Styled("IconButton", Ui.Icon("redo", 18), Redo, "Redo  (Ctrl+Y)", "Redo");
-        resetStepButton = Ui.Styled("Button", Ui.IconLabel("refresh-ccw", "Reset steps", out var resetLabel, 16), ResetStepNumbering, "Start numbered steps again from 1", "Reset steps");
+        resetStepButton = Ui.Styled("Button", Ui.IconLabel("refresh", "Reset steps", out var resetLabel, 16), ResetStepNumbering, "Start numbered steps again from 1", "Reset steps");
         resetStepButton.Visibility = Visibility.Collapsed;
         compactLabels.Add(resetLabel);
         toolbar.Children.Add(undoButton); toolbar.Children.Add(redoButton); toolbar.Children.Add(resetStepButton);
