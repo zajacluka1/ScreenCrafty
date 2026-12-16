@@ -19,7 +19,7 @@ Branded release packages have not been published yet. To build a local Windows x
 
 New installations save to **Pictures\ScreenCrafty**. No screenshots, preferences, or personal data are included in the source or release packages.
 
-Capture an area, a window, or your main screen. Add arrows, boxes, text, blur, crop, and sequential numbered step markers to turn a screenshot into a visual guide. Then copy it, share it, or save it as a PNG.
+Capture an area, a window, or your main screen. Add arrows, boxes, text, blur, crop, and sequential numbered step markers to turn a screenshot into a visual guide. Use **Reset steps** to start numbering again from 1. Then copy it, share it, or save it as a PNG.
 
 Every new screenshot saves immediately in the background. A small preview appears at the bottom right for three seconds without taking focus. Click it to open the screenshot in the editor, or keep working and let it disappear. Hovering over the preview pauses its countdown. You can also open the latest screenshot from the tray icon, or reopen any earlier one from **Recent screenshots** on the home screen. By default, screenshots are copied to the clipboard; automatic copying can be changed in Settings. Press Ctrl+V to paste. After editing, click **Copy** or press Ctrl+C to copy the updated version. Canceling a capture leaves the clipboard unchanged and does not reopen a hidden app.
 

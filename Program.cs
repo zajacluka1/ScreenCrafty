@@ -68,6 +68,12 @@ internal sealed partial class MainWindow : Window
     private BitmapSource? deletedImage;
     private bool deletedImageWasDirty;
     private int nextStepNumber = 1;
+    private void ResetStepNumbering()
+    {
+        if (tool != "Step" || bitmap == null) return;
+        nextStepNumber = 1;
+        status.Text = "Next step will be numbered 1.";
+    }
 
     public MainWindow()
     {
@@ -231,6 +237,7 @@ internal sealed partial class MainWindow : Window
     {
         CancelDrag(); tool = name; selectedText = -1; UpdateTextSelection();
         if (toolButtons.TryGetValue(name, out var button)) button.IsChecked = true;
+        if (resetStepButton != null) resetStepButton.Visibility = name == "Step" && bitmap != null ? Visibility.Visible : Visibility.Collapsed;
         Mouse.UpdateCursor();
     }
 
