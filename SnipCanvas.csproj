@@ -11,7 +11,7 @@
     <Product>ScreenCrafty</Product>
     <Title>ScreenCrafty</Title>
     <Description>Create screenshot annotations and numbered visual instructions.</Description>
-    <Version>1.0.0</Version>
+    <Version>1.0.2</Version>
     <Authors>ScreenCrafty contributors</Authors>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <EnableDiagnostics Condition="'$(EnableDiagnostics)' == ''">false</EnableDiagnostics>
