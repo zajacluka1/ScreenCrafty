@@ -218,6 +218,7 @@ internal sealed partial class MainWindow : Window
     }
     private void SetImage(BitmapSource image)
     {
+        nextStepNumber = 1;
         sourceImage = image; imageEdits.Clear(); selectedText = -1;
         DisplayImage(image); UpdateTextSelection();
     }
@@ -256,8 +257,9 @@ internal sealed partial class MainWindow : Window
         if (tool == "Step")
         {
             var point = Position(e);
-            int number = nextStepNumber++;
+            int number = nextStepNumber;
             Commit(Edits.Step(bitmap, point, number, annotationColor, AnnotationThickness));
+            nextStepNumber = number + 1;
             status.Text = "Step " + number + " added. Click to place the next step.";
             return;
         }
