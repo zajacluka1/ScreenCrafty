@@ -7,7 +7,7 @@
   <Identity
     Name="LEBO.ScreenCrafty"
     Publisher="CN=4A853B3F-6814-4CED-A689-22A424068BB7"
-    Version="1.0.1.0" />
+    Version="1.0.2.0" />
   <Properties>
     <DisplayName>ScreenCrafty</DisplayName>
     <PublisherDisplayName>LEBO</PublisherDisplayName>
