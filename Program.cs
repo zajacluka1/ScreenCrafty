@@ -218,6 +218,7 @@ internal sealed partial class MainWindow : Window
     }
     private void SetImage(BitmapSource image)
     {
+        nextStepNumber = 1;
         sourceImage = image; imageEdits.Clear(); selectedText = -1;
         DisplayImage(image); UpdateTextSelection();
     }
