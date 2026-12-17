@@ -34,7 +34,7 @@ internal sealed record CropEdit(Int32Rect Area) : ImageEdit
 {
     public override BitmapSource Apply(BitmapSource image) { var result = new CroppedBitmap(image, Area); result.Freeze(); return result; }
 }
-internal sealed record EditorState(BitmapSource Source, ImageEdit[] Edits);
+internal sealed record EditorState(BitmapSource Source, ImageEdit[] Edits, int StepNumber);
 
 internal sealed partial class MainWindow
 {
@@ -49,10 +49,10 @@ internal sealed partial class MainWindow
     private TextEdit? draggedText;
     private EditorState? deletedState;
 
-    private EditorState Snapshot() => new(sourceImage!, imageEdits.ToArray());
+    private EditorState Snapshot() => new(sourceImage!, imageEdits.ToArray(), nextStepNumber);
     private void Restore(EditorState state)
     {
-        sourceImage = state.Source; imageEdits.Clear(); imageEdits.AddRange(state.Edits); selectedText = -1;
+        sourceImage = state.Source; imageEdits.Clear(); imageEdits.AddRange(state.Edits); nextStepNumber = state.StepNumber; selectedText = -1;
         RenderDocument();
     }
     private void RenderDocument()
